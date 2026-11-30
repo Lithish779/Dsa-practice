@@ -1,8 +1,8 @@
 class Solution {
 public:
     long long maximumSubarraySum(vector<int>& nums, int k) {
-        int n=nums.size();
         unordered_map<int,int>freq;
+        int n=nums.size();
         long long currsum=0;
         long long maxsum=0;
         for(int i=0;i<n;i++){
@@ -15,14 +15,19 @@ public:
                     freq.erase(nums[i-k]);
                 }
             }
-            if(i>=k-1){
-                if(freq.size()==k){
-                    maxsum=max(currsum,maxsum);
-                }
+                if(i>=k-1){
+                    if(freq.size()==k){
+                        maxsum=max(currsum,maxsum);
+                    }
 
-            }
+                }
+            
         }
         return maxsum;
+
+
+
+
         
     }
 };
